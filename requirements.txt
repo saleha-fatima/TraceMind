@@ -14,3 +14,6 @@ rank-bm25
 numpy
 pandas
 python-multipart
+requests
+beautifulsoup4
+markdownify
