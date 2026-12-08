@@ -37,7 +37,10 @@ class Settings(BaseSettings):
 
     RERANKER_BATCH_SIZE: int = 16 #corss encoder ranking batch size
     RERANKER_MAX_LENGTH: int = 512
+    USE_RERANKING: bool = False #based on the results benchmark that its not increasing precision or recall and just increasing the latency
 
+    CORRECTIVE_TOP_K_INCREMENT: int = 3 #for corrective retrieval
+    MAX_CONTEXT_CHUNKS: int = 15
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore"
