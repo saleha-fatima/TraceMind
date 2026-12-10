@@ -1,35 +1,17 @@
 """This module will be responsible for interacting with the database. Our ingestion pipeline shouldn't need to contain SQL queries directly."""
-
-
 from psycopg.types.json import Jsonb
 
 
 def get_existing_documents(connection):
-
-    rows = connection.execute(
-        """
+    rows = connection.execute("""
         SELECT document_id, content_hash, metadata
         FROM documents
-        """
-    ).fetchall()
-
-    return {
-        row["document_id"]: row
-        for row in rows
-    }
+        """).fetchall()
+    return {row["document_id"]: row for row in rows}
 
 
-def upsert_document(
-    connection,
-    document,
-    ingestion_signature
-):
-
-    metadata = {
-        **document.metadata,
-        "ingestion_signature": ingestion_signature
-    }
-
+def upsert_document(connection, document, ingestion_signature):
+    metadata = {**document.metadata, "ingestion_signature": ingestion_signature}
     connection.execute(
         """
         INSERT INTO documents (
@@ -54,54 +36,21 @@ def upsert_document(
             content_hash = EXCLUDED.content_hash,
             metadata = EXCLUDED.metadata,
             updated_at = NOW()
-        """,
-        (
-            metadata["document_id"],
-            metadata["title"],
-            metadata["source_type"],
-            metadata["source"],
-            metadata.get("url"),
-            document.page_content,
-            metadata["content_hash"],
-            Jsonb(metadata)
-        )
-    )
+        """, (metadata["document_id"], metadata["title"], metadata["source_type"], metadata["source"],
+              metadata.get("url"), document.page_content, metadata["content_hash"], Jsonb(metadata)))
 
 
-def replace_document_chunks(
-    connection,
-    document_id,
-    chunks,
-    embeddings
-):
-
+def replace_document_chunks(connection, document_id, chunks, embeddings):
     if len(chunks) != len(embeddings):
         raise ValueError("Chunk and embedding count mismatch")
-
     # Remove outdated chunks
-    connection.execute(
-        """
+    connection.execute("""
         DELETE FROM chunks
         WHERE document_id = %s
-        """,
-        (document_id,)
-    )
-
-    records = [
-        (
-            chunk.metadata["chunk_id"],
-            document_id,
-            chunk.metadata["chunk_index"],
-            chunk.page_content,
-            embedding
-        )
-        for chunk, embedding in zip(
-            chunks, embeddings
-        )
-    ]
-
+        """, (document_id, ))
+    records = [(chunk.metadata["chunk_id"], document_id, chunk.metadata["chunk_index"], chunk.page_content, embedding)
+               for chunk, embedding in zip(chunks, embeddings)]
     with connection.cursor() as cursor:
-
         cursor.executemany(
             """
             INSERT INTO chunks (
@@ -112,29 +61,13 @@ def replace_document_chunks(
                 embedding
             )
             VALUES (%s, %s, %s, %s, %s)
-            """,
-            records
-        )
+            """, records)
 
 
 def upsert_application_logs(connection, logs):
-
-    records = [
-        (
-            log["log_id"],
-            log["timestamp"],
-            log["service"],
-            log["level"],
-            log["message"],
-            log.get("request_id"),
-            log.get("error_code"),
-            log.get("synthetic", False)
-        )
-        for log in logs
-    ]
-
+    records = [(log["log_id"], log["timestamp"], log["service"], log["level"], log["message"], log.get("request_id"),
+                log.get("error_code"), log.get("synthetic", False)) for log in logs]
     with connection.cursor() as cursor:
-
         cursor.executemany(
             """
             INSERT INTO application_logs (
@@ -158,6 +91,4 @@ def upsert_application_logs(connection, logs):
                 request_id = EXCLUDED.request_id,
                 error_code = EXCLUDED.error_code,
                 synthetic = EXCLUDED.synthetic
-            """,
-            records
-        )
+            """, records)

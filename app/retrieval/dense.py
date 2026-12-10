@@ -7,27 +7,15 @@ from app.retrieval.filters import build_sql_filters
 from app.schemas.retrieval import RetrievalFilters
 
 
-def dense_retrieval(
-    query,
-    top_k=None,
-    filters: RetrievalFilters | None = None
-):
-
+def dense_retrieval(query, top_k=None, filters: RetrievalFilters | None = None):
     if top_k is None:
         top_k = settings.DENSE_TOP_K
-
     if top_k <= 0:
         raise ValueError("top_k must be positive")
-
     if not query.strip():
         return []
-
     query_embedding = embed_query(query)
-
-    where_clause, filter_parameters = (
-        build_sql_filters(filters)
-    )
-
+    where_clause, filter_parameters = (build_sql_filters(filters))
     sql = f"""
         SELECT
             c.chunk_id,
@@ -38,30 +26,16 @@ def dense_retrieval(
             d.source_type,
             d.url,
             d.metadata,
-
             1 - (c.embedding <=> %s) AS similarity
-
         FROM chunks c
-
         JOIN documents d
             ON c.document_id = d.document_id
-
         {where_clause}
-
         ORDER BY c.embedding <=> %s ASC
-
         LIMIT %s
     """
-
-    parameters = [
-        query_embedding,
-        *filter_parameters,
-        query_embedding,
-        top_k
-    ]
-
+    parameters = [query_embedding, *filter_parameters, query_embedding, top_k]
     with get_connection() as connection:
-
         connection.execute(
             """
             SELECT set_config(
@@ -69,15 +43,8 @@ def dense_retrieval(
                 %s,
                 true
             )
-            """,
-            (str(settings.HNSW_EF_SEARCH),)
-        )
-
-        results = connection.execute(
-            sql,
-            parameters
-        ).fetchall()
-
+            """, (str(settings.HNSW_EF_SEARCH), ))
+        results = connection.execute(sql, parameters).fetchall()
     return results
 
 
