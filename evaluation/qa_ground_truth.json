@@ -1,0 +1,108 @@
+
+[
+    {
+        "id": "QA-001",
+        "technology": "fastapi",
+        "difficulty": "easy",
+        "question": "When should I use async def instead of def in FastAPI?",
+        "reference": "Use async def when calling libraries that support awaitable asynchronous operations. Use normal def for synchronous blocking libraries. FastAPI executes normal path operation functions in an external thread pool."
+    },
+    {
+        "id": "QA-002",
+        "technology": "fastapi",
+        "difficulty": "medium",
+        "question": "Why can blocking operations inside an async FastAPI endpoint affect other requests?",
+        "reference": "Blocking operations inside an async endpoint can block the event loop and prevent other coroutines from progressing. Use asynchronous libraries for I/O operations or offload blocking work to a thread pool or an appropriate worker."
+    },
+    {
+        "id": "QA-003",
+        "technology": "fastapi",
+        "difficulty": "medium",
+        "question": "Does running four FastAPI workers mean that a machine learning model is loaded into memory only once?",
+        "reference": "No. Worker processes generally have separate memory spaces. If each worker loads a machine learning model, each typically maintains its own model instance, increasing total memory consumption."
+    },
+    {
+        "id": "QA-004",
+        "technology": "pytorch",
+        "difficulty": "easy",
+        "question": "Why is torch.no_grad useful during model inference?",
+        "reference": "torch.no_grad disables gradient calculation within its context, reducing memory consumption when gradients are not needed during inference."
+    },
+    {
+        "id": "QA-005",
+        "technology": "pytorch",
+        "difficulty": "medium",
+        "question": "Does torch.cuda.empty_cache free memory occupied by active tensors?",
+        "reference": "No. torch.cuda.empty_cache releases unused cached memory held by PyTorch's caching allocator. It does not release memory occupied by live tensors or increase the memory available to PyTorch itself."
+    },
+    {
+        "id": "QA-006",
+        "technology": "pytorch",
+        "difficulty": "hard",
+        "question": "What are the recommended multiprocessing start methods when using CUDA in subprocesses?",
+        "reference": "Use spawn or forkserver when working with CUDA in subprocesses. The fork start method is unsafe when the CUDA runtime has already been initialized in the parent process."
+    },
+    {
+        "id": "QA-007",
+        "technology": "postgresql",
+        "difficulty": "easy",
+        "question": "What is the purpose of max_connections in PostgreSQL?",
+        "reference": "max_connections specifies the maximum number of concurrent database connections. Increasing it can increase PostgreSQL resource allocation, including shared memory requirements."
+    },
+    {
+        "id": "QA-008",
+        "technology": "postgresql",
+        "difficulty": "medium",
+        "question": "What is the difference between EXPLAIN and EXPLAIN ANALYZE in PostgreSQL?",
+        "reference": "EXPLAIN displays the query execution plan and estimated costs without executing the statement. EXPLAIN ANALYZE actually executes the statement and reports runtime statistics alongside estimates. Data-modifying statements can therefore have side effects."
+    },
+    {
+        "id": "QA-009",
+        "technology": "postgresql",
+        "difficulty": "hard",
+        "question": "How can applications reduce PostgreSQL deadlocks and handle them when they occur?",
+        "reference": "Acquire locks on shared objects in a consistent order and avoid unnecessarily long transactions. PostgreSQL detects deadlocks and aborts one transaction. Applications can retry the aborted transaction when appropriate."
+    },
+    {
+        "id": "QA-010",
+        "technology": "docker",
+        "difficulty": "easy",
+        "question": "What happens to data stored in a Docker volume when its container is removed?",
+        "reference": "Docker volumes have a lifecycle independent of individual containers. Data in a volume normally persists after its container is removed unless the volume itself is explicitly removed."
+    },
+    {
+        "id": "QA-011",
+        "technology": "docker",
+        "difficulty": "medium",
+        "question": "What happens when a Docker container exceeds its configured memory limit?",
+        "reference": "When memory cannot be reclaimed within the configured limit, the kernel's out-of-memory mechanism can terminate processes inside the container. This can cause the container to stop."
+    },
+    {
+        "id": "QA-012",
+        "technology": "docker",
+        "difficulty": "medium",
+        "question": "Why might two containers on different Docker networks fail to communicate using container names?",
+        "reference": "Docker networks provide isolation between containers. Containers on the same user-defined bridge network can resolve one another by name using Docker DNS. Containers on separate networks generally need appropriate network connectivity to communicate."
+    },
+    {
+        "id": "QA-013",
+        "technology": "aws_lambda",
+        "difficulty": "easy",
+        "question": "What is the maximum execution timeout of an AWS Lambda function?",
+        "reference": "The maximum configurable AWS Lambda function timeout is 900 seconds, or 15 minutes."
+    },
+    {
+        "id": "QA-014",
+        "technology": "aws_lambda",
+        "difficulty": "medium",
+        "question": "Why is it recommended to initialize database connections outside an AWS Lambda handler?",
+        "reference": "Initializing reusable connections outside the handler allows subsequent invocations in the same execution environment to reuse them, reducing initialization overhead. Connections must still be checked and refreshed when necessary."
+    },
+    {
+        "id": "QA-015",
+        "technology": "aws_lambda",
+        "difficulty": "hard",
+        "question": "How does increasing the memory allocation of an AWS Lambda function affect its CPU resources?",
+        "reference": "AWS Lambda allocates CPU resources in proportion to configured memory. Increasing memory can therefore improve performance for CPU-bound workloads, although the effect should be measured against execution cost."
+    }
+]

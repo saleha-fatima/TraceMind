@@ -11,18 +11,23 @@ from app.workflows.retriever import retrieve_evidence
 from app.workflows.router import route_query, select_route
 from app.workflows.state import TraceMindState
 
+from app.guardrails.input_guardrails import validate_input
+from app.guardrails.exceptions import InputGuardrailError
+from app.guardrails.pipeline import apply_output_guardrails
+
+from app.workflows.observability import timed_node
 
 def create_workflow(router_node=None, investigation_graph=None):
     builder = StateGraph(TraceMindState)
     # Register existing Day 4 nodes
-    builder.add_node("router", router_node or route_query)
-    builder.add_node("retrieve", retrieve_evidence)
-    builder.add_node("evaluate", evaluate_evidence)
-    builder.add_node("rewrite", rewrite_query)
-    builder.add_node("generate", generate_answer)
-    builder.add_node("out_of_scope", handle_out_of_scope)
+    builder.add_node("router", timed_node("router", router_node or route_query))
+    builder.add_node("retrieve", timed_node("retrieve", retrieve_evidence))
+    builder.add_node("evaluate", timed_node("evaluate", evaluate_evidence))
+    builder.add_node("rewrite", timed_node("rewrite", rewrite_query))
+    builder.add_node("generate", timed_node("generate", generate_answer))
+    builder.add_node("out_of_scope", timed_node("out_of_scope", handle_out_of_scope))
     # Register Day 5 investigation adapter
-    builder.add_node("investigation", partial(investigation_node, investigation_graph=investigation_graph))
+    builder.add_node("investigation",timed_node("investigation", partial(investigation_node, investigation_graph=investigation_graph)))
     builder.add_edge(START, "router")
     # Adaptive routing
     builder.add_conditional_edges("router", select_route, {
@@ -46,9 +51,15 @@ def build_workflow():
     return create_workflow()
 
 
-def run_workflow(query, filters=None, graph=None):
-    if not query.strip():
-        raise ValueError("Query cannot be empty")
+
+def run_workflow(query,filters=None,graph=None):
+    # Input guardrails
+    validation = validate_input(query=query,filters=filters)
+    if not validation.allowed:
+        raise InputGuardrailError(validation)
+    query = validation.sanitized_query
+
+    # Existing workflow execution
     if graph is None:
         graph = build_workflow()
     initial_state = {
@@ -62,4 +73,6 @@ def run_workflow(query, filters=None, graph=None):
         "missing_information": [],
         "citations": []
     }
-    return graph.invoke(initial_state, config={"recursion_limit": (10 + 3 * settings.MAX_RETRIEVAL_RETRIES)})
+    result=graph.invoke(initial_state, config={"recursion_limit": (10 + 3 * settings.MAX_RETRIEVAL_RETRIES)})
+    validated_result = timed_node("output_guardrails",apply_output_guardrails)(result)
+    return validated_result

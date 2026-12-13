@@ -32,6 +32,7 @@ def get_section_path(metadata):
 def split_section(content, prefix):
     tokenizer = get_tokenizer()
     special_tokens = (tokenizer.num_special_tokens_to_add(pair=False))
+    #what happened here?
     available_tokens = (settings.MAX_EMBEDDING_TOKENS - count_tokens(prefix) - special_tokens - 8)
     chunk_size = min(settings.CHUNK_SIZE, available_tokens)
     if chunk_size <= 0:

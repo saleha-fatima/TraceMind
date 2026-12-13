@@ -26,3 +26,7 @@ class TraceMindState(TypedDict, total=False):
     query_history: list[str]
     retrieval_history: list[dict]
     rewrite_reason: str
+    investigation_evidence_registry: dict[str, Any]
+    investigation_evidence: dict[str, Any]
+    output_validation: dict[str, Any]
+    investigation_tool_history: list[dict[str, Any]]

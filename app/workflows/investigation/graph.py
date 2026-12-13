@@ -9,7 +9,7 @@ from app.workflows.investigation.correlation import correlate_evidence
 from app.workflows.investigation.executor import execute_tools
 from app.workflows.investigation.reporter import generate_investigation_report
 from app.workflows.investigation.state import InvestigationState
-
+from app.workflows.observability import timed_node
 
 def finish_investigation(state: InvestigationState):
     if (state.get("iteration_count", 0) >= settings.MAX_AGENT_ITERATIONS):
@@ -23,16 +23,16 @@ def finish_investigation(state: InvestigationState):
 
 def build_investigation_graph(model=None, report_chain=None, generate_report=True):
     builder = StateGraph(InvestigationState)
-    builder.add_node("agent", partial(agent_node, model=model))
-    builder.add_node("tools", execute_tools)
-    builder.add_node("finish", finish_investigation)
-    builder.add_node("correlate", correlate_evidence)
+    builder.add_node("agent", timed_node("investigation.agent", partial(agent_node, model=model)))
+    builder.add_node("tools", add_node("tools", execute_tools))
+    builder.add_node("finish", add_node("finish", finish_investigation))
+    builder.add_node("correlate", add_node("correlate", correlate_evidence))
     builder.add_edge(START, "agent")
     builder.add_conditional_edges("agent", decide_after_agent, {"tools": "tools", "finish": "finish"})
     builder.add_conditional_edges("tools", decide_after_tools, {"agent": "agent", "finish": "finish"})
     builder.add_edge("finish", "correlate")
     if generate_report:
-        builder.add_node("report", partial(generate_investigation_report, chain=report_chain))
+        builder.add_node("report", timed_node("investigation.report",partial(generate_investigation_report, chain=report_chain)))
         builder.add_edge("correlate", "report") #Once evidence correlation finishes, execute the report node.
         builder.add_edge("report", END)
     else:

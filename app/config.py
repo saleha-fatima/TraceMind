@@ -33,6 +33,19 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
+    #guardrails
+    MAX_QUERY_LENGTH: int = 4000
+    ENABLE_INJECTION_CHECK: bool = True
+    ENABLE_SECRET_CHECK: bool = True
+
+    #output guardrails
+    ENABLE_OUTPUT_GUARDRAILS: bool = True
+    ENABLE_SEMANTIC_VALIDATION: bool = True
+    MAX_VALIDATION_CONTEXT_CHARS: int = 60000
+
+    EVALUATION_LLM_MODEL: str = "gpt-4.1-mini"
+    EVALUATION_EMBEDDING_MODEL: str = "text-embedding-3-small"
+
 #lru_cache: Avoid repeatedly creating settings objects.
 @lru_cache
 def get_settings():

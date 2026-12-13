@@ -42,7 +42,7 @@ def hybrid_retrieval(query, top_k=None, filters: RetrievalFilters | None = None,
         "dense": dense_results,
         "sparse": sparse_results
     },
-                                                 top_k=max(settings.RRF_TOP_K, top_k))
+    top_k=max(settings.RRF_TOP_K, top_k))
     # Stage 3: Optional reranking
     reranking_time = 0.0
     if use_reranking:

@@ -1,7 +1,7 @@
 from app.workflows.investigation.graph import run_investigation
 from app.workflows.investigation.reporter import build_insufficient_report
 from app.workflows.state import TraceMindState
-
+from app.workflows.investigation.reporter import build_evidence_registry
 
 def format_report_as_answer(report):
     sections = [
@@ -72,5 +72,8 @@ def investigation_node(state: TraceMindState, investigation_graph=None):
         "citations": report["citations"],
         "evidence_status": report["evidence_status"],
         "investigation_statistics": statistics,
-        "investigation_stop_reason": result["stop_reason"]
+        "investigation_stop_reason": result["stop_reason"],
+        "investigation_evidence_registry": build_evidence_registry(result),
+        "investigation_evidence": result["correlated_evidence"],
+        "investigation_tool_history": result["tool_history"],
     }
