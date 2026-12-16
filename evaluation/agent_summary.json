@@ -1,0 +1,74 @@
+{
+  "total_cases": 13,
+  "successful_executions": 13,
+  "known_incidents": 10,
+  "missing_evidence_cases": 3,
+  "guardrail_rejections": 0,
+  "average_latency_ms": 12821.89,
+  "metrics": {
+    "routing_accuracy": {
+      "mean": 1.0,
+      "scored_cases": 13
+    },
+    "tool_selection_recall": {
+      "mean": 1.0,
+      "scored_cases": 12
+    },
+    "tool_selection_precision": {
+      "mean": 1.0,
+      "scored_cases": 12
+    },
+    "tool_execution_success_rate": {
+      "mean": 1.0,
+      "scored_cases": 12
+    },
+    "productive_tool_call_rate": {
+      "mean": 0.7167,
+      "scored_cases": 12
+    },
+    "request_hit": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "error_code_hit": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "service_hit": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "target_log_hit": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "historical_incident_hit": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "citation_validity": {
+      "mean": 1.0,
+      "scored_cases": 9
+    },
+    "root_cause_score": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "root_cause_grounded": {
+      "mean": 0.9,
+      "scored_cases": 10
+    },
+    "abstention_accuracy": {
+      "mean": 1.0,
+      "scored_cases": 3
+    },
+    "execution_limit_compliance": {
+      "mean": 1.0,
+      "scored_cases": 13
+    }
+  },
+  "average_iterations": 3.15,
+  "average_tool_calls": 3.15,
+  "end_to_end_root_cause_score": 0.9,
+  "end_to_end_abstention_accuracy": 1.0
+}

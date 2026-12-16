@@ -10,6 +10,7 @@ from evaluation.root_cause_evaluator import evaluate_root_cause
 EVALUATION_DIR = Path(__file__).resolve().parent
 METRIC_COLUMNS = [
     "routing_accuracy", "tool_selection_recall", "tool_selection_precision", "tool_execution_success_rate",
+    "productive_tool_call_rate",
     "request_hit", "error_code_hit", "service_hit", "target_log_hit", "historical_incident_hit", "citation_validity",
     "root_cause_score", "root_cause_grounded", "abstention_accuracy", "execution_limit_compliance"
 ]

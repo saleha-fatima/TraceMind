@@ -1,3 +1,4 @@
+import re
 from functools import lru_cache
 
 from app.llm.client import get_llm
@@ -6,11 +7,29 @@ from app.retrieval.context import format_context
 from app.schemas.answer import GeneratedAnswer
 from app.workflows.state import TraceMindState
 
+INLINE_CITATION_PATTERN = re.compile(r"\[([A-Za-z0-9_-]+_\d+)\]")
+
 
 @lru_cache(maxsize=1)
 def get_generation_chain():
     structured_llm = get_llm().with_structured_output(GeneratedAnswer)
     return GENERATION_PROMPT | structured_llm
+
+
+def resolve_cited_chunk_ids(generated, chunk_lookup):
+    inline_ids = list(dict.fromkeys(INLINE_CITATION_PATTERN.findall(generated.answer)))
+    if any(chunk_id not in chunk_lookup for chunk_id in inline_ids):
+        return generated.answer, []
+    if inline_ids:
+        return generated.answer, inline_ids
+    structured_ids = [
+        chunk_id for chunk_id in dict.fromkeys(generated.cited_chunk_ids)
+        if chunk_id in chunk_lookup
+    ]
+    if not structured_ids:
+        return generated.answer, []
+    sources = " ".join(f"[{chunk_id}]" for chunk_id in structured_ids)
+    return f"{generated.answer.rstrip()}\n\nSources: {sources}", structured_ids
 
 
 def generate_answer(state: TraceMindState):
@@ -35,10 +54,9 @@ def generate_answer(state: TraceMindState):
         "context": format_context(supporting_chunks)
     })
     chunk_lookup = {chunk["chunk_id"]: chunk for chunk in supporting_chunks}
+    answer, cited_chunk_ids = resolve_cited_chunk_ids(generated, chunk_lookup)
     citations = []
-    for chunk_id in dict.fromkeys(generated.cited_chunk_ids):
-        if chunk_id not in chunk_lookup:
-            continue
+    for chunk_id in cited_chunk_ids:
         chunk = chunk_lookup[chunk_id]
         metadata = chunk.get("metadata") or {}
         citations.append({
@@ -59,7 +77,7 @@ def generate_answer(state: TraceMindState):
                        "with valid source references."),
             "citations": []
         }
-    return {"answer": generated.answer, "citations": citations}
+    return {"answer": answer, "citations": citations}
 
 
 def handle_out_of_scope(state: TraceMindState):

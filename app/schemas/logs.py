@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class LogSearchFilters(BaseModel):
@@ -14,6 +14,13 @@ class LogSearchFilters(BaseModel):
     end_time: datetime | None = None
     keyword: str | None = Field(default=None, min_length=1, max_length=200)
     limit: int = Field(default=20, ge=1, le=50)
+
+    @field_validator("service")
+    @classmethod
+    def normalize_service_name(cls, value):
+        if value is None:
+            return None
+        return "-".join(value.strip().lower().replace("_", "-").split())
 
     @model_validator(mode="after")
     def validate_time_range(self):

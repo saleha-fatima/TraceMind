@@ -1,0 +1,83 @@
+
+[
+    {
+        "document_id": "INC-001",
+        "queries": {
+            "keyword": "GPU_OOM",
+            "semantic": "My model works for one user but crashes when several users access it simultaneously",
+            "mixed": "CUDA out of memory during concurrent inference"
+        }
+    },
+    {
+        "document_id": "INC-002",
+        "queries": {
+            "keyword": "EVENT_LOOP_BLOCKED",
+            "semantic": "One slow API operation prevents other requests from being processed",
+            "mixed": "FastAPI async endpoint blocking event loop"
+        }
+    },
+    {
+        "document_id": "INC-003",
+        "queries": {
+            "keyword": "DB_POOL_EXHAUSTED",
+            "semantic": "Database requests keep waiting because no connections are available",
+            "mixed": "PostgreSQL connection pool exhausted"
+        }
+    },
+    {
+        "document_id": "INC-004",
+        "queries": {
+            "keyword": "OOMKilled exit 137",
+            "semantic": "My container suddenly terminates when processing large files",
+            "mixed": "Docker container killed after exceeding memory limit"
+        }
+    },
+    {
+        "document_id": "INC-005",
+        "queries": {
+            "keyword": "LAMBDA_TIMEOUT",
+            "semantic": "Video processing does not finish within the serverless execution deadline",
+            "mixed": "AWS Lambda task timed out after 300 seconds"
+        }
+    },
+    {
+        "document_id": "INC-006",
+        "queries": {
+            "keyword": "SLOW_QUERY",
+            "semantic": "Searching a large database table takes increasingly longer",
+            "mixed": "PostgreSQL sequential scan missing index"
+        }
+    },
+    {
+        "document_id": "INC-007",
+        "queries": {
+            "keyword": "state_dict size mismatch",
+            "semantic": "Saved neural network weights cannot be loaded into my current architecture",
+            "mixed": "PyTorch checkpoint architecture mismatch"
+        }
+    },
+    {
+        "document_id": "INC-008",
+        "queries": {
+            "keyword": "NETWORK_UNREACHABLE",
+            "semantic": "Two running containers cannot communicate with each other",
+            "mixed": "Docker database hostname resolution failed"
+        }
+    },
+    {
+        "document_id": "INC-009",
+        "queries": {
+            "keyword": "HTTP 422",
+            "semantic": "My API rejects incoming requests because the submitted fields are incorrect",
+            "mixed": "FastAPI request schema validation error"
+        }
+    },
+    {
+        "document_id": "INC-010",
+        "queries": {
+            "keyword": "SQLSTATE 40P01",
+            "semantic": "Two database transactions are waiting indefinitely for each other to release resources",
+            "mixed": "PostgreSQL deadlock conflicting transaction locks"
+        }
+    }
+]

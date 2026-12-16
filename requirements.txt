@@ -17,3 +17,6 @@ python-multipart
 requests
 beautifulsoup4
 markdownify
+ragas==0.4.4
+streamlit==1.68.0
+

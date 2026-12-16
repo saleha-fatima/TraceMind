@@ -24,9 +24,9 @@ def finish_investigation(state: InvestigationState):
 def build_investigation_graph(model=None, report_chain=None, generate_report=True):
     builder = StateGraph(InvestigationState)
     builder.add_node("agent", timed_node("investigation.agent", partial(agent_node, model=model)))
-    builder.add_node("tools", add_node("tools", execute_tools))
-    builder.add_node("finish", add_node("finish", finish_investigation))
-    builder.add_node("correlate", add_node("correlate", correlate_evidence))
+    builder.add_node("tools", timed_node("investigation.tools", execute_tools))
+    builder.add_node("finish", timed_node("investigation.finish", finish_investigation))
+    builder.add_node("correlate", timed_node("investigation.correlate", correlate_evidence))
     builder.add_edge(START, "agent")
     builder.add_conditional_edges("agent", decide_after_agent, {"tools": "tools", "finish": "finish"})
     builder.add_conditional_edges("tools", decide_after_tools, {"agent": "agent", "finish": "finish"})

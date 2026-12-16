@@ -1,0 +1,37 @@
+{
+  "total_questions": 15,
+  "successful_executions": 15,
+  "evaluated_questions": 15,
+  "evaluation_coverage": 1.0,
+  "routing_accuracy": 1.0,
+  "guardrail_rejections": 0,
+  "answer_coverage": 1.0,
+  "average_latency_ms": 8307.706,
+  "ragas_metrics": {
+    "faithfulness": {
+      "mean": 0.9085,
+      "scored_samples": 15,
+      "failed_scores": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.9776,
+      "scored_samples": 15,
+      "failed_scores": 0
+    },
+    "llm_context_precision_with_reference": {
+      "mean": 1.0,
+      "scored_samples": 15,
+      "failed_scores": 0
+    },
+    "context_recall": {
+      "mean": 0.9333,
+      "scored_samples": 15,
+      "failed_scores": 0
+    },
+    "factual_correctness(mode=f1)": {
+      "mean": 0.6707,
+      "scored_samples": 15,
+      "failed_scores": 0
+    }
+  }
+}

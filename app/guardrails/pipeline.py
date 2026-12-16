@@ -87,7 +87,7 @@ def apply_output_guardrails(state, semantic_chain=None):
 
         return build_safe_fallback(
             state,
-            "Deterministic validation failed."
+            "Deterministic validation failed: " + "; ".join(deterministic.violations)
         )
 
     # Layer 2: Semantic validation
@@ -148,4 +148,3 @@ def apply_output_guardrails(state, semantic_chain=None):
             "semantic_checked": should_validate
         }
     }
-                            

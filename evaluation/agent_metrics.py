@@ -17,10 +17,13 @@ def evaluate_tool_usage(case, response):
     recall = (len(successful_tools & required_tools) / len(required_tools) if required_tools else None)
     precision = (len(attempted_tools & appropriate_tools) / len(attempted_tools) if attempted_tools else None)
     execution_success = (len(successful) / len(attempted) if attempted else None)
+    measured_calls = [entry for entry in successful if entry.get("result_count") is not None]
+    productive_calls = [entry for entry in measured_calls if entry["result_count"] > 0]
     return {
         "tool_selection_recall": recall,
         "tool_selection_precision": precision,
         "tool_execution_success_rate": (execution_success),
+        "productive_tool_call_rate": (len(productive_calls) / len(measured_calls) if measured_calls else None),
         "attempted_tool_calls": len(attempted),
         "successful_tool_calls": len(successful),
         "rejected_tool_calls": len(rejected),

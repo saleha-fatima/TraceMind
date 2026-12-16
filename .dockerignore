@@ -1,0 +1,16 @@
+.git
+.venv
+.venv_old
+.env
+.env.*
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ipynb_checkpoints
+.vscode
+.idea
+*.log
+data/uploads/
+evaluation/
+frontend/

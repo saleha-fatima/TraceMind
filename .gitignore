@@ -8,3 +8,7 @@ __pycache__/
 .idea/
 data/uploads/
 *.log
+# Raw evaluation responses
+evaluation/qa_responses.jsonl
+evaluation/agent_responses.jsonl
+.venv_old/

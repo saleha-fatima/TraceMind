@@ -1,0 +1,121 @@
+query,query_type,strategy,expected_document,retrieved_documents,precision_at_5,recall_at_5,reciprocal_rank,latency_ms
+GPU_OOM,keyword,dense,INC-001,"['INC-001', 'fbdced19e7c444cb', 'f27c54efdf3f0d69', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,53.00647300464334
+GPU_OOM,keyword,sparse,INC-001,['INC-001'],0.2,1.0,1.0,1.0832070038304664
+GPU_OOM,keyword,hybrid,INC-001,"['INC-001', 'fbdced19e7c444cb', 'f27c54efdf3f0d69', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,61.59388800006127
+GPU_OOM,keyword,advanced_hybrid,INC-001,"['INC-001', 'fbdced19e7c444cb', 'f27c54efdf3f0d69', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,1330.8352029998787
+My model works for one user but crashes when several users access it simultaneously,semantic,sparse,INC-001,"['033f31253772b73e', '95c8ae002056246e', 'eed379369be7964d', '2384e348db138ae7', 'ea5bbea450c9bfdd']",0.0,0.0,0.0,5.860401004611049
+My model works for one user but crashes when several users access it simultaneously,semantic,hybrid,INC-001,"['95c8ae002056246e', 'f4f7dde0d48cfbe2', '0c868f14e3d2bd00', '033f31253772b73e', '4b719885d4a9e8e4']",0.0,0.0,0.0,60.713875995134
+My model works for one user but crashes when several users access it simultaneously,semantic,advanced_hybrid,INC-001,"['ea5bbea450c9bfdd', '95c8ae002056246e', '033f31253772b73e', '0c868f14e3d2bd00', 'f4f7dde0d48cfbe2']",0.0,0.0,0.0,1102.2946950033656
+My model works for one user but crashes when several users access it simultaneously,semantic,dense,INC-001,"['4b719885d4a9e8e4', 'INC-001', 'INC-007', '3cbb6d8ffee89785', '4b719885d4a9e8e4']",0.2,1.0,0.5,77.5140760015347
+CUDA out of memory during concurrent inference,mixed,hybrid,INC-001,"['INC-001', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,60.655311004666146
+CUDA out of memory during concurrent inference,mixed,advanced_hybrid,INC-001,"['INC-001', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,1043.7325479942956
+CUDA out of memory during concurrent inference,mixed,dense,INC-001,"['INC-001', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,50.84111000178382
+CUDA out of memory during concurrent inference,mixed,sparse,INC-001,"['INC-001', '2384e348db138ae7', 'fbdced19e7c444cb', '2384e348db138ae7', 'fbdced19e7c444cb']",0.2,1.0,1.0,3.914519998943433
+EVENT_LOOP_BLOCKED,keyword,advanced_hybrid,INC-002,"['INC-002', 'fbdced19e7c444cb', 'eed379369be7964d', '4b719885d4a9e8e4', 'eed379369be7964d']",0.2,1.0,1.0,907.7845439969678
+EVENT_LOOP_BLOCKED,keyword,dense,INC-002,"['INC-002', 'eed379369be7964d', 'eed379369be7964d', 'eed379369be7964d', 'fbdced19e7c444cb']",0.2,1.0,1.0,53.4848300012527
+EVENT_LOOP_BLOCKED,keyword,sparse,INC-002,['INC-002'],0.2,1.0,1.0,0.8671269970363937
+EVENT_LOOP_BLOCKED,keyword,hybrid,INC-002,"['INC-002', 'eed379369be7964d', 'eed379369be7964d', 'eed379369be7964d', 'fbdced19e7c444cb']",0.2,1.0,1.0,48.49057400133461
+One slow API operation prevents other requests from being processed,semantic,dense,INC-002,"['INC-002', '95c8ae002056246e', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17']",0.2,1.0,1.0,60.19080399710219
+One slow API operation prevents other requests from being processed,semantic,sparse,INC-002,"['f4f7dde0d48cfbe2', 'd3a85dd7e6a4fa17', 'INC-006', 'f4f7dde0d48cfbe2', 'INC-009']",0.0,0.0,0.0,7.019135999144055
+One slow API operation prevents other requests from being processed,semantic,hybrid,INC-002,"['INC-002', 'd3a85dd7e6a4fa17', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,70.41503999789711
+One slow API operation prevents other requests from being processed,semantic,advanced_hybrid,INC-002,"['d3a85dd7e6a4fa17', '95c8ae002056246e', 'INC-002', '3e17b7a106e7a805', 'INC-006']",0.2,1.0,0.3333333333333333,962.7268469994306
+FastAPI async endpoint blocking event loop,mixed,sparse,INC-002,"['INC-002', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'eed379369be7964d']",0.2,1.0,1.0,1.7557800019858405
+FastAPI async endpoint blocking event loop,mixed,hybrid,INC-002,"['INC-002', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17']",0.2,1.0,1.0,67.80282799445558
+FastAPI async endpoint blocking event loop,mixed,advanced_hybrid,INC-002,"['INC-002', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17']",0.2,1.0,1.0,1222.0833119936287
+FastAPI async endpoint blocking event loop,mixed,dense,INC-002,"['INC-002', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17', 'd3a85dd7e6a4fa17']",0.2,1.0,1.0,48.64097500103526
+DB_POOL_EXHAUSTED,keyword,hybrid,INC-003,"['INC-003', 'INC-001', 'fbdced19e7c444cb', 'eed379369be7964d', 'fbdced19e7c444cb']",0.2,1.0,1.0,70.50216400239151
+DB_POOL_EXHAUSTED,keyword,advanced_hybrid,INC-003,"['INC-003', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,1018.227829998068
+DB_POOL_EXHAUSTED,keyword,dense,INC-003,"['INC-003', 'INC-001', 'fbdced19e7c444cb', 'eed379369be7964d', 'fbdced19e7c444cb']",0.2,1.0,1.0,52.658980996056926
+DB_POOL_EXHAUSTED,keyword,sparse,INC-003,['INC-003'],0.2,1.0,1.0,1.2478040007408708
+Database requests keep waiting because no connections are available,semantic,advanced_hybrid,INC-003,"['INC-003', 'eed379369be7964d', '4feea14437258a6c', '7eecbd969b8c71b9', '4feea14437258a6c']",0.2,1.0,1.0,1230.9364390021074
+Database requests keep waiting because no connections are available,semantic,dense,INC-003,"['INC-003', '4feea14437258a6c', 'INC-008', '4feea14437258a6c', '4feea14437258a6c']",0.2,1.0,1.0,50.48692200216465
+Database requests keep waiting because no connections are available,semantic,sparse,INC-003,"['INC-003', 'eed379369be7964d', '3cbb6d8ffee89785', '4feea14437258a6c', '7eecbd969b8c71b9']",0.2,1.0,1.0,3.696678002597764
+Database requests keep waiting because no connections are available,semantic,hybrid,INC-003,"['INC-003', 'b97fcdd3076fdd0d', '4feea14437258a6c', 'eed379369be7964d', '3cbb6d8ffee89785']",0.2,1.0,1.0,54.130634998728056
+PostgreSQL connection pool exhausted,mixed,dense,INC-003,"['INC-003', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c']",0.2,1.0,1.0,55.72845500137191
+PostgreSQL connection pool exhausted,mixed,sparse,INC-003,"['INC-003', '4feea14437258a6c', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,3.8013719968148507
+PostgreSQL connection pool exhausted,mixed,hybrid,INC-003,"['INC-003', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c']",0.2,1.0,1.0,50.54772800212959
+PostgreSQL connection pool exhausted,mixed,advanced_hybrid,INC-003,"['INC-003', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c', '4feea14437258a6c']",0.2,1.0,1.0,1115.4970900024637
+OOMKilled exit 137,keyword,sparse,INC-004,"['INC-004', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'eed379369be7964d']",0.2,1.0,1.0,0.8036859944695607
+OOMKilled exit 137,keyword,hybrid,INC-004,"['INC-004', 'f4f7dde0d48cfbe2', '95c8ae002056246e', 'INC-001', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,63.387258000147995
+OOMKilled exit 137,keyword,advanced_hybrid,INC-004,"['INC-004', 'f27c54efdf3f0d69', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,1025.2837779989932
+OOMKilled exit 137,keyword,dense,INC-004,"['INC-004', '95c8ae002056246e', 'INC-001', 'eed379369be7964d', 'fbdced19e7c444cb']",0.2,1.0,1.0,49.37119100213749
+My container suddenly terminates when processing large files,semantic,hybrid,INC-004,"['INC-004', '7eecbd969b8c71b9', '3cbb6d8ffee89785', 'f27c54efdf3f0d69', 'ea5bbea450c9bfdd']",0.2,1.0,1.0,62.15664699993795
+My container suddenly terminates when processing large files,semantic,advanced_hybrid,INC-004,"['INC-004', '3cbb6d8ffee89785', 'ea5bbea450c9bfdd', 'f27c54efdf3f0d69', '3cbb6d8ffee89785']",0.2,1.0,1.0,1181.2269969959743
+My container suddenly terminates when processing large files,semantic,dense,INC-004,"['INC-004', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f4f7dde0d48cfbe2', 'f27c54efdf3f0d69']",0.2,1.0,1.0,48.23792899696855
+My container suddenly terminates when processing large files,semantic,sparse,INC-004,"['7eecbd969b8c71b9', '3cbb6d8ffee89785', 'ea5bbea450c9bfdd', 'eed379369be7964d', 'ea5bbea450c9bfdd']",0.0,0.0,0.0,4.988168999261688
+Docker container killed after exceeding memory limit,mixed,advanced_hybrid,INC-004,"['INC-004', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69']",0.2,1.0,1.0,1184.1354050047812
+Docker container killed after exceeding memory limit,mixed,dense,INC-004,"['f27c54efdf3f0d69', 'INC-004', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69']",0.2,1.0,0.5,57.36032200366026
+Docker container killed after exceeding memory limit,mixed,sparse,INC-004,"['f27c54efdf3f0d69', 'INC-004', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69']",0.2,1.0,0.5,3.8050349976401776
+Docker container killed after exceeding memory limit,mixed,hybrid,INC-004,"['INC-004', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69', 'f27c54efdf3f0d69']",0.2,1.0,1.0,53.34749699977692
+LAMBDA_TIMEOUT,keyword,dense,INC-005,"['d46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'd46e7460a2cc1fb3']",0.0,0.0,0.0,56.15277000470087
+LAMBDA_TIMEOUT,keyword,sparse,INC-005,['INC-005'],0.2,1.0,1.0,1.1810259966296144
+LAMBDA_TIMEOUT,keyword,hybrid,INC-005,"['INC-005', 'd46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,58.03136199392611
+LAMBDA_TIMEOUT,keyword,advanced_hybrid,INC-005,"['d46e7460a2cc1fb3', 'INC-005', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,0.5,1055.9462279998115
+Video processing does not finish within the serverless execution deadline,semantic,sparse,INC-005,"['INC-005', 'd3a85dd7e6a4fa17', 'd46e7460a2cc1fb3', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,4.977851996954996
+Video processing does not finish within the serverless execution deadline,semantic,hybrid,INC-005,"['INC-005', 'd46e7460a2cc1fb3', '7092d297fb965f94', 'f4f7dde0d48cfbe2', 'd3a85dd7e6a4fa17']",0.2,1.0,1.0,68.28043499990599
+Video processing does not finish within the serverless execution deadline,semantic,advanced_hybrid,INC-005,"['INC-005', 'd46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'd46e7460a2cc1fb3', '7092d297fb965f94']",0.2,1.0,1.0,1195.1411379995989
+Video processing does not finish within the serverless execution deadline,semantic,dense,INC-005,"['INC-005', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,43.78204599925084
+AWS Lambda task timed out after 300 seconds,mixed,hybrid,INC-005,"['f4f7dde0d48cfbe2', 'INC-005', 'd46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,0.5,51.79199499980314
+AWS Lambda task timed out after 300 seconds,mixed,advanced_hybrid,INC-005,"['INC-005', 'd46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'b97fcdd3076fdd0d', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,1563.9310510014184
+AWS Lambda task timed out after 300 seconds,mixed,dense,INC-005,"['f4f7dde0d48cfbe2', 'd46e7460a2cc1fb3', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'INC-005']",0.2,1.0,0.2,53.630531998351216
+AWS Lambda task timed out after 300 seconds,mixed,sparse,INC-005,"['f4f7dde0d48cfbe2', 'INC-005', 'b97fcdd3076fdd0d', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2']",0.2,1.0,0.5,2.303121000295505
+SLOW_QUERY,keyword,advanced_hybrid,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,1115.8533400011947
+SLOW_QUERY,keyword,dense,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,46.40408800332807
+SLOW_QUERY,keyword,sparse,INC-006,['INC-006'],0.2,1.0,1.0,0.7882939971750602
+SLOW_QUERY,keyword,hybrid,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,57.00862500088988
+Searching a large database table takes increasingly longer,semantic,dense,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,51.41789199842606
+Searching a large database table takes increasingly longer,semantic,sparse,INC-006,"['INC-006', 'd46e7460a2cc1fb3', 'd46e7460a2cc1fb3', 'eed379369be7964d', 'eed379369be7964d']",0.2,1.0,1.0,3.9964750030776486
+Searching a large database table takes increasingly longer,semantic,hybrid,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', 'd46e7460a2cc1fb3', '5c67bfcbc56763a8']",0.2,1.0,1.0,57.566130002669524
+Searching a large database table takes increasingly longer,semantic,advanced_hybrid,INC-006,"['INC-006', '5c67bfcbc56763a8', 'd46e7460a2cc1fb3', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,1135.2634170034435
+PostgreSQL sequential scan missing index,mixed,sparse,INC-006,"['INC-006', '5c67bfcbc56763a8', 'eed379369be7964d', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,2.958272998512257
+PostgreSQL sequential scan missing index,mixed,hybrid,INC-006,"['INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,56.991340999957174
+PostgreSQL sequential scan missing index,mixed,advanced_hybrid,INC-006,"['INC-006', 'eed379369be7964d', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,1148.4921910014236
+PostgreSQL sequential scan missing index,mixed,dense,INC-006,"['5c67bfcbc56763a8', '5c67bfcbc56763a8', 'INC-006', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,0.3333333333333333,51.26920600014273
+state_dict size mismatch,keyword,hybrid,INC-007,"['INC-007', 'fbdced19e7c444cb', '8569ee22fb861cd0', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,59.41874100244604
+state_dict size mismatch,keyword,advanced_hybrid,INC-007,"['INC-007', '8569ee22fb861cd0', 'fbdced19e7c444cb', 'fbdced19e7c444cb', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,1171.1746400033007
+state_dict size mismatch,keyword,dense,INC-007,"['INC-007', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,48.40314399916679
+state_dict size mismatch,keyword,sparse,INC-007,"['INC-007', '8569ee22fb861cd0', 'fbdced19e7c444cb', '9e3b6bbf2b5378b3', '033f31253772b73e']",0.2,1.0,1.0,1.5933000031509437
+Saved neural network weights cannot be loaded into my current architecture,semantic,advanced_hybrid,INC-007,"['2384e348db138ae7', 'INC-007', '0c868f14e3d2bd00', '2384e348db138ae7', '2384e348db138ae7']",0.2,1.0,0.5,1151.0324139962904
+Saved neural network weights cannot be loaded into my current architecture,semantic,dense,INC-007,"['2384e348db138ae7', '2384e348db138ae7', '2384e348db138ae7', '2384e348db138ae7', '0c868f14e3d2bd00']",0.0,0.0,0.0,57.28448000445496
+Saved neural network weights cannot be loaded into my current architecture,semantic,sparse,INC-007,"['033f31253772b73e', '0c868f14e3d2bd00', '5c67bfcbc56763a8', 'INC-007', 'fbdced19e7c444cb']",0.2,1.0,0.25,6.064077002520207
+Saved neural network weights cannot be loaded into my current architecture,semantic,hybrid,INC-007,"['0c868f14e3d2bd00', 'INC-007', '2384e348db138ae7', '0c868f14e3d2bd00', '2384e348db138ae7']",0.2,1.0,0.5,57.50329999864334
+PyTorch checkpoint architecture mismatch,mixed,dense,INC-007,"['INC-007', '2384e348db138ae7', 'fbdced19e7c444cb', '0c868f14e3d2bd00', '0c868f14e3d2bd00']",0.2,1.0,1.0,57.137609997880645
+PyTorch checkpoint architecture mismatch,mixed,sparse,INC-007,"['INC-007', 'fbdced19e7c444cb', '0c868f14e3d2bd00', 'eed379369be7964d', 'eed379369be7964d']",0.2,1.0,1.0,2.549305005231872
+PyTorch checkpoint architecture mismatch,mixed,hybrid,INC-007,"['INC-007', '0c868f14e3d2bd00', '2384e348db138ae7', 'fbdced19e7c444cb', 'fbdced19e7c444cb']",0.2,1.0,1.0,59.17509499704465
+PyTorch checkpoint architecture mismatch,mixed,advanced_hybrid,INC-007,"['INC-007', '0c868f14e3d2bd00', 'fbdced19e7c444cb', '0c868f14e3d2bd00', '2384e348db138ae7']",0.2,1.0,1.0,1298.8464730005944
+NETWORK_UNREACHABLE,keyword,sparse,INC-008,['INC-008'],0.2,1.0,1.0,0.6039699946995825
+NETWORK_UNREACHABLE,keyword,hybrid,INC-008,"['INC-008', 'b97fcdd3076fdd0d', 'INC-003', '4feea14437258a6c', 'b97fcdd3076fdd0d']",0.2,1.0,1.0,51.86715699528577
+NETWORK_UNREACHABLE,keyword,advanced_hybrid,INC-008,"['INC-008', '033f31253772b73e', 'b97fcdd3076fdd0d', 'b97fcdd3076fdd0d', '4feea14437258a6c']",0.2,1.0,1.0,1165.6949329990312
+NETWORK_UNREACHABLE,keyword,dense,INC-008,"['INC-008', 'b97fcdd3076fdd0d', 'INC-003', '4feea14437258a6c', 'b97fcdd3076fdd0d']",0.2,1.0,1.0,57.58529299782822
+Two running containers cannot communicate with each other,semantic,hybrid,INC-008,"['033f31253772b73e', 'INC-008', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,0.5,57.650063004984986
+Two running containers cannot communicate with each other,semantic,advanced_hybrid,INC-008,"['033f31253772b73e', '033f31253772b73e', 'INC-008', '033f31253772b73e', '3cbb6d8ffee89785']",0.2,1.0,0.3333333333333333,1093.2447540035355
+Two running containers cannot communicate with each other,semantic,dense,INC-008,"['033f31253772b73e', '033f31253772b73e', 'INC-008', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,0.3333333333333333,50.71183900145115
+Two running containers cannot communicate with each other,semantic,sparse,INC-008,"['033f31253772b73e', '3cbb6d8ffee89785', 'INC-008', '033f31253772b73e', 'ea5bbea450c9bfdd']",0.2,1.0,0.3333333333333333,4.901774998870678
+Docker database hostname resolution failed,mixed,advanced_hybrid,INC-008,"['INC-008', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,1.0,1064.4502049981384
+Docker database hostname resolution failed,mixed,dense,INC-008,"['INC-008', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,1.0,58.57718399784062
+Docker database hostname resolution failed,mixed,sparse,INC-008,"['INC-008', 'INC-003', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,1.0,3.085311000177171
+Docker database hostname resolution failed,mixed,hybrid,INC-008,"['INC-008', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e', '033f31253772b73e']",0.2,1.0,1.0,57.931316005124245
+HTTP 422,keyword,dense,INC-009,"['9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', 'INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,0.3333333333333333,50.011454994091764
+HTTP 422,keyword,sparse,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', 'f4f7dde0d48cfbe2', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,0.6857419939478859
+HTTP 422,keyword,hybrid,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,52.02832299983129
+HTTP 422,keyword,advanced_hybrid,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,1077.9754889954347
+My API rejects incoming requests because the submitted fields are incorrect,semantic,sparse,INC-009,"['INC-009', 'f4f7dde0d48cfbe2', 'f4f7dde0d48cfbe2', 'INC-002', 'b97fcdd3076fdd0d']",0.2,1.0,1.0,4.709610999270808
+My API rejects incoming requests because the submitted fields are incorrect,semantic,hybrid,INC-009,"['INC-009', '9e3b6bbf2b5378b3', 'f4f7dde0d48cfbe2', '9e3b6bbf2b5378b3', 'f4f7dde0d48cfbe2']",0.2,1.0,1.0,60.8110149987624
+My API rejects incoming requests because the submitted fields are incorrect,semantic,advanced_hybrid,INC-009,"['INC-009', 'INC-002', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,1273.4567980005522
+My API rejects incoming requests because the submitted fields are incorrect,semantic,dense,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,56.000037999183405
+FastAPI request schema validation error,mixed,hybrid,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,55.91413799993461
+FastAPI request schema validation error,mixed,advanced_hybrid,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,1132.1365920011885
+FastAPI request schema validation error,mixed,dense,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,50.068058000761084
+FastAPI request schema validation error,mixed,sparse,INC-009,"['INC-009', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3', '9e3b6bbf2b5378b3']",0.2,1.0,1.0,2.912218995334115
+SQLSTATE 40P01,keyword,advanced_hybrid,INC-010,"['INC-010', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8', '5c67bfcbc56763a8']",0.2,1.0,1.0,1251.3916629977757
+SQLSTATE 40P01,keyword,dense,INC-010,"['INC-010', '5c67bfcbc56763a8', 'eed379369be7964d', 'eed379369be7964d', 'eed379369be7964d']",0.2,1.0,1.0,46.36839400336612
+SQLSTATE 40P01,keyword,sparse,INC-010,['INC-010'],0.2,1.0,1.0,1.1100600022473373
+SQLSTATE 40P01,keyword,hybrid,INC-010,"['INC-010', '5c67bfcbc56763a8', 'eed379369be7964d', 'eed379369be7964d', 'eed379369be7964d']",0.2,1.0,1.0,58.3157810033299
+Two database transactions are waiting indefinitely for each other to release resources,semantic,dense,INC-010,"['INC-010', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4', 'INC-003']",0.2,1.0,1.0,95.52336399792694
+Two database transactions are waiting indefinitely for each other to release resources,semantic,sparse,INC-010,"['INC-010', 'INC-003', '4b719885d4a9e8e4', 'eed379369be7964d', '4b719885d4a9e8e4']",0.2,1.0,1.0,9.367721002490725
+Two database transactions are waiting indefinitely for each other to release resources,semantic,hybrid,INC-010,"['INC-010', 'INC-003', '4b719885d4a9e8e4', '4b719885d4a9e8e4', 'eed379369be7964d']",0.2,1.0,1.0,70.43421399430372
+Two database transactions are waiting indefinitely for each other to release resources,semantic,advanced_hybrid,INC-010,"['INC-010', '4b719885d4a9e8e4', 'eed379369be7964d', 'INC-003', 'eed379369be7964d']",0.2,1.0,1.0,1155.6826699961675
+PostgreSQL deadlock conflicting transaction locks,mixed,sparse,INC-010,"['INC-010', '4b719885d4a9e8e4', '4b719885d4a9e8e4', 'eed379369be7964d', '4b719885d4a9e8e4']",0.2,1.0,1.0,2.533500999561511
+PostgreSQL deadlock conflicting transaction locks,mixed,hybrid,INC-010,"['INC-010', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4']",0.2,1.0,1.0,66.21942399942782
+PostgreSQL deadlock conflicting transaction locks,mixed,advanced_hybrid,INC-010,"['INC-010', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4']",0.2,1.0,1.0,1120.776540999941
+PostgreSQL deadlock conflicting transaction locks,mixed,dense,INC-010,"['INC-010', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4', '4b719885d4a9e8e4']",0.2,1.0,1.0,55.39357999805361

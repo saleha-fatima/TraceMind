@@ -22,7 +22,7 @@ TEST_CASES = [
     {
         "name": "Inference API errors",
         "filters": {
-            "service": "inference-api",
+            "service": "inference_api",
             "level": "ERROR"
         }
     },

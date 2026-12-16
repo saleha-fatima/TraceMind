@@ -10,6 +10,19 @@ from app.workflows.investigation.state import InvestigationState
 tool_node = ToolNode(INVESTIGATION_TOOLS, handle_tool_errors=True)
 
 
+def get_result_count(content):
+    if isinstance(content, str):
+        try:
+            content = json.loads(content)
+        except json.JSONDecodeError:
+            return None
+    if isinstance(content, list):
+        content = next((item for item in content if isinstance(item, dict) and "count" in item), None)
+    if isinstance(content, dict):
+        return content.get("count")
+    return None
+
+
 def get_call_signature(tool_call):
     return json.dumps({"name": tool_call["name"], "args": tool_call["args"]}, sort_keys=True, default=str)
 
@@ -46,10 +59,12 @@ def execute_tools(state: InvestigationState):
             result = tool_node.invoke({"messages": [single_call_message]})
             response = result["messages"][0]
             responses.append(response)
+            result_count = get_result_count(response.content)
             history.append({
                 "tool": name,
                 "arguments": call["args"],
-                "status": ("error" if response.status == "error" else "success")
+                "status": ("error" if response.status == "error" else "success"),
+                "result_count": result_count
             })
         except Exception:
             responses.append(

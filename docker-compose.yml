@@ -1,4 +1,6 @@
+
 services:
+
   postgres:
     image: pgvector/pgvector:pg16
     container_name: tracemind-postgres
@@ -7,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: tracemind
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
 
     ports:
       - "127.0.0.1:5433:5432"
@@ -19,7 +21,63 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres -d tracemind"]
       interval: 5s
       timeout: 5s
+      retries: 10
+
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: tracemind-backend
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/tracemind
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - model_cache:/models
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    healthcheck:
+      test: >-
+        python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=5)"
+      interval: 30s
+      timeout: 10s
       retries: 5
-#postgres_data Persist data even when the container stops
+      start_period: 60s
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: tracemind-frontend
+
+    restart: unless-stopped
+
+    environment:
+      TRACEMIND_API_URL: http://backend:8000
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+
 volumes:
   postgres_data:
+  model_cache:

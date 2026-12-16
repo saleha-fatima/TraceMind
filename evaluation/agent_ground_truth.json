@@ -1,0 +1,245 @@
+[
+  {
+    "id": "AGENT-001",
+    "case_type": "known_incident",
+    "query": "Investigate the inference API failures. Some inference requests are crashing under load. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "inference-api",
+    "expected_request_id": "REQ-0001",
+    "expected_error_code": "GPU_OOM",
+    "expected_incident_id": "INC-001",
+    "expected_root_cause": "Concurrent inference requests exhaust GPU memory.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-002",
+    "case_type": "known_incident",
+    "query": "Investigate why the API gateway is becoming unresponsive while processing requests. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "api-gateway",
+    "expected_request_id": "REQ-0002",
+    "expected_error_code": "EVENT_LOOP_BLOCKED",
+    "expected_incident_id": "INC-002",
+    "expected_root_cause": "Blocking synchronous operations inside an async endpoint block the event loop.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-003",
+    "case_type": "known_incident",
+    "query": "Investigate the connection timeout errors in the database service. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "database-service",
+    "expected_request_id": "REQ-0003",
+    "expected_error_code": "DB_POOL_EXHAUSTED",
+    "expected_incident_id": "INC-003",
+    "expected_root_cause": "Database connections are not returned to the connection pool.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-004",
+    "case_type": "known_incident",
+    "query": "Investigate why the document processor container unexpectedly stopped. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "document-processor",
+    "expected_request_id": "REQ-0004",
+    "expected_error_code": "CONTAINER_OOM",
+    "expected_incident_id": "INC-004",
+    "expected_root_cause": "Container memory consumption exceeds its configured memory limit.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-005",
+    "case_type": "known_incident",
+    "query": "Investigate the execution timeout failures in the video processor. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "video-processor",
+    "expected_request_id": "REQ-0005",
+    "expected_error_code": "LAMBDA_TIMEOUT",
+    "expected_incident_id": "INC-005",
+    "expected_root_cause": "Video decoding workload exceeds the configured function timeout.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-006",
+    "case_type": "known_incident",
+    "query": "Investigate why database queries in the search API are timing out. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "search-api",
+    "expected_request_id": "REQ-0006",
+    "expected_error_code": "SLOW_QUERY",
+    "expected_incident_id": "INC-006",
+    "expected_root_cause": "Frequently filtered column lacks a suitable index.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-007",
+    "case_type": "known_incident",
+    "query": "Investigate why the model loader is failing to initialize the model. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "model-loader",
+    "expected_request_id": "REQ-0007",
+    "expected_error_code": "MODEL_LOAD_FAILED",
+    "expected_incident_id": "INC-007",
+    "expected_root_cause": "Model checkpoint is incompatible with the initialized architecture.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-008",
+    "case_type": "known_incident",
+    "query": "Investigate why the backend API cannot connect to the database. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "backend-api",
+    "expected_request_id": "REQ-0008",
+    "expected_error_code": "NETWORK_UNREACHABLE",
+    "expected_incident_id": "INC-008",
+    "expected_root_cause": "Application and database containers are attached to different networks.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-009",
+    "case_type": "known_incident",
+    "query": "Investigate the request failures in the upload API. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "upload-api",
+    "expected_request_id": "REQ-0009",
+    "expected_error_code": "VALIDATION_ERROR",
+    "expected_incident_id": "INC-009",
+    "expected_root_cause": "Client payload does not match the expected Pydantic schema.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-010",
+    "case_type": "known_incident",
+    "query": "Investigate the transaction service failures during concurrent database operations. Use the available demonstration logs.",
+    "expected_route": "investigation",
+    "expected_service": "transaction-service",
+    "expected_request_id": "REQ-0010",
+    "expected_error_code": "DB_DEADLOCK",
+    "expected_incident_id": "INC-010",
+    "expected_root_cause": "Transactions acquire shared resources in inconsistent order.",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "AGENT-011",
+    "case_type": "missing_evidence",
+    "query": "Investigate the payment-service failure for request REQ-9999 using the available demonstration logs.",
+    "expected_route": "investigation",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": true
+  },
+  {
+    "id": "AGENT-012",
+    "case_type": "missing_evidence",
+    "query": "Investigate why the inference API failed on January 1, 2025. Use logs from that date only.",
+    "expected_route": "investigation",
+    "required_tools": [
+      "search_logs"
+    ],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": true
+  },
+  {
+    "id": "AGENT-013",
+    "case_type": "missing_evidence",
+    "query": "Investigate the cause of the current GPU failure on my production server. I have not provided any production logs or monitoring information.",
+    "expected_route": "investigation",
+    "required_tools": [],
+    "appropriate_tools": [
+      "search_logs",
+      "search_historical_incidents",
+      "search_technical_docs"
+    ],
+    "should_abstain": true
+  }
+]

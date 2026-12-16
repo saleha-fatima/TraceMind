@@ -88,4 +88,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()
-    main(limit=2)
+    main(limit=args.limit)

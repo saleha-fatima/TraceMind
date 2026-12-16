@@ -3,6 +3,18 @@ from app.workflows.investigation.reporter import build_insufficient_report
 from app.workflows.state import TraceMindState
 from app.workflows.investigation.reporter import build_evidence_registry
 
+
+def requests_real_environment(query):
+    normalized = query.lower()
+    real_environment_terms = (
+        "production", "live infrastructure", "live system",
+        "my server", "our server"
+    )
+    demonstration_terms = ("demonstration", "demo logs", "synthetic")
+    asks_about_real_environment = any(term in normalized for term in real_environment_terms)
+    explicitly_requests_demo_data = any(term in normalized for term in demonstration_terms)
+    return asks_about_real_environment and not explicitly_requests_demo_data
+
 def format_report_as_answer(report):
     sections = [
         "## Incident Summary", report["incident_summary"], "\n## Severity", report["severity"].capitalize(),
@@ -58,6 +70,22 @@ def investigation_node(state: TraceMindState, investigation_graph=None):
                 "tool_calls": 0
             },
             "investigation_stop_reason": reason
+        }
+    if requests_real_environment(state["query"]):
+        reason = ("Only demonstration evidence is available. "
+                  "Production logs or monitoring data are required.")
+        report = build_insufficient_report(state["query"], reason).model_dump()
+        report["citations"] = []
+        return {
+            "answer": format_report_as_answer(report),
+            "investigation_report": report,
+            "citations": [],
+            "evidence_status": "insufficient",
+            "investigation_statistics": {"iterations": 0, "tool_calls": 0},
+            "investigation_stop_reason": reason,
+            "investigation_evidence_registry": {},
+            "investigation_evidence": {},
+            "investigation_tool_history": []
         }
     result = run_investigation(query=state["query"], graph=investigation_graph)
     report = result["report"]
